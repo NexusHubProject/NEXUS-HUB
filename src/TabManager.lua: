@@ -1,0 +1,34 @@
+local TabManager = {}
+
+function TabManager.new(contentFrame)
+    local self = {
+        Pages = {},
+        CurrentPage = nil,
+        ContentFrame = contentFrame
+    }
+
+    function self:Register(name, page)
+        self.Pages[name] = page
+        page.Visible = false
+    end
+
+    function self:Show(name)
+        local page = self.Pages[name]
+
+        if not page then
+            warn("NEXUS: Page not found:", name)
+            return
+        end
+
+        for _, existingPage in pairs(self.Pages) do
+            existingPage.Visible = false
+        end
+
+        page.Visible = true
+        self.CurrentPage = name
+    end
+
+    return self
+end
+
+return TabManager

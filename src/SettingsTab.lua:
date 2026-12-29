@@ -1,0 +1,39 @@
+local SettingsTab = {}
+
+function SettingsTab.Create(parent, config, theme, components)
+    local title = components.Create("TextLabel", {
+        Size = UDim2.new(1, -30, 0, 40),
+        Position = UDim2.fromOffset(15, 15),
+        BackgroundTransparency = 1,
+        Text = "Settings",
+        TextColor3 = theme.Text,
+        TextSize = 20,
+        Font = Enum.Font.GothamBold,
+        TextXAlignment = Enum.TextXAlignment.Left
+    }, parent)
+
+    local info = {
+        "Project: " .. config.Name,
+        "Version: " .. config.Version,
+        "Theme: Purple / Black",
+        "Layout: Mobile-friendly",
+        "Mode: Visual Demo"
+    }
+
+    for index, line in ipairs(info) do
+        components.Create("TextLabel", {
+            Size = UDim2.new(1, -30, 0, 30),
+            Position = UDim2.fromOffset(15, 55 + (index - 1) * 38),
+            BackgroundTransparency = 1,
+            Text = line,
+            TextColor3 = theme.MutedText,
+            TextSize = 14,
+            Font = Enum.Font.Gotham,
+            TextXAlignment = Enum.TextXAlignment.Left
+        }, parent)
+    end
+
+    return title
+end
+
+return SettingsTab

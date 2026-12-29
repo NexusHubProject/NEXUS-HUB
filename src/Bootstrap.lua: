@@ -1,0 +1,48 @@
+local Config = require(script.Parent.NexusConfig)
+local Theme = require(script.Parent.Theme)
+local Components = require(script.Parent.Components)
+local MainUI = require(script.Parent.MainUI)
+local HomeTab = require(script.Parent.HomeTab)
+local SettingsTab = require(script.Parent.SettingsTab)
+local TabManager = require(script.Parent.TabManager)
+local DragController = require(script.Parent.DragController)
+
+local Bootstrap = {}
+
+function Bootstrap.Start(playerGui)
+    local screen = MainUI.Create(
+        Config,
+        Theme,
+        Components,
+        playerGui
+    )
+
+    local main = screen:WaitForChild("MainFrame")
+    DragController.Attach(main)
+
+    local content = main:WaitForChild("Content")
+    local manager = TabManager.new(content)
+
+    local homePage = Instance.new("Frame")
+    homePage.Name = "HomePage"
+    homePage.Size = UDim2.fromScale(1, 1)
+    homePage.BackgroundTransparency = 1
+    homePage.Parent = content
+
+    local settingsPage = Instance.new("Frame")
+    settingsPage.Name = "SettingsPage"
+    settingsPage.Size = UDim2.fromScale(1, 1)
+    settingsPage.BackgroundTransparency = 1
+    settingsPage.Parent = content
+
+    HomeTab.Create(homePage, Config, Theme, Components)
+    SettingsTab.Create(settingsPage, Config, Theme, Components)
+
+    manager:Register("Home", homePage)
+    manager:Register("Settings", settingsPage)
+    manager:Show("Home")
+
+    return screen
+end
+
+return Bootstrap

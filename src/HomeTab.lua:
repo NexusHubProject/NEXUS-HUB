@@ -1,0 +1,44 @@
+local HomeTab = {}
+
+function HomeTab.Create(parent, config, theme, components)
+    local title = components.Create("TextLabel", {
+        Name = "WelcomeTitle",
+        Size = UDim2.new(1, -30, 0, 45),
+        Position = UDim2.fromOffset(15, 15),
+        BackgroundTransparency = 1,
+        Text = "Welcome to " .. config.Name,
+        TextColor3 = theme.Text,
+        TextSize = 20,
+        Font = Enum.Font.GothamBold,
+        TextXAlignment = Enum.TextXAlignment.Left
+    }, parent)
+
+    local version = components.Create("TextLabel", {
+        Size = UDim2.new(1, -30, 0, 25),
+        Position = UDim2.fromOffset(15, 65),
+        BackgroundTransparency = 1,
+        Text = "Version " .. config.Version,
+        TextColor3 = theme.MutedText,
+        TextSize = 14,
+        Font = Enum.Font.Gotham
+    }, parent)
+
+    local status = components.Create("TextLabel", {
+        Size = UDim2.new(1, -30, 0, 35),
+        Position = UDim2.fromOffset(15, 110),
+        BackgroundTransparency = 1,
+        Text = "● NEXUS UI Demo Ready",
+        TextColor3 = theme.Primary,
+        TextSize = 14,
+        Font = Enum.Font.GothamBold,
+        TextXAlignment = Enum.TextXAlignment.Left
+    }, parent)
+
+    return {
+        Title = title,
+        Version = version,
+        Status = status
+    }
+end
+
+return HomeTab

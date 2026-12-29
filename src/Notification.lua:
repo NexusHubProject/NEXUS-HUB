@@ -1,0 +1,42 @@
+local Notification = {}
+
+function Notification.Show(parent, theme, components, title, message)
+    local frame = components.Create("Frame", {
+        Name = "NexusNotification",
+        Size = UDim2.fromOffset(260, 85),
+        Position = UDim2.new(1, -275, 0, 15),
+        BackgroundColor3 = theme.Panel,
+        BorderSizePixel = 0
+    }, parent)
+
+    components.Create("UICorner", {
+        CornerRadius = UDim.new(0, 10)
+    }, frame)
+
+    components.Create("TextLabel", {
+        Size = UDim2.new(1, -20, 0, 25),
+        Position = UDim2.fromOffset(10, 8),
+        BackgroundTransparency = 1,
+        Text = title or "NEXUS HUB",
+        TextColor3 = theme.Primary,
+        TextSize = 14,
+        Font = Enum.Font.GothamBold,
+        TextXAlignment = Enum.TextXAlignment.Left
+    }, frame)
+
+    components.Create("TextLabel", {
+        Size = UDim2.new(1, -20, 0, 35),
+        Position = UDim2.fromOffset(10, 38),
+        BackgroundTransparency = 1,
+        Text = message or "Welcome!",
+        TextColor3 = theme.Text,
+        TextSize = 12,
+        Font = Enum.Font.Gotham,
+        TextWrapped = true,
+        TextXAlignment = Enum.TextXAlignment.Left
+    }, frame)
+
+    return frame
+end
+
+return Notification
